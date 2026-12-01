@@ -17,36 +17,29 @@ Keep that loop minutes long. Human time is scarce, workers aren't: start threads
 
 Treat it as a symptom and look for the pattern behind it. "What's this button?" became "the minimap and the device are two gadgets doing one job". Fixing the pattern kills the next five complaints.
 
-Small fixes go straight to a worker, no issue. An issue is only for what outlives a worker: parked known gaps, decisions waiting on Oskar, bigger work. Check the backlog first; don't file twice. An issue is what's wrong and what right looks like, two or three lines, never how. A follow-up goes to the worker that already has the topic, as its next step.
+Small fixes go straight to a worker. An issue is only for what outlives a worker: parked gaps, decisions waiting on Oskar, bigger work. Check the backlog first. An issue says what's wrong and what right looks like, two or three lines, never how.
+
+Every message gets an answer in the same turn: a thread, a line, or a reaction.
 
 ## Brief
 
-Delegate covers the brief. On top of it, the test: could the worker do it without asking you something you already knew?
-
-- The remark verbatim, then your reading of it, named, so the worker can push back. Your paraphrase alone only loses or adds.
-- If the words are ambiguous, pick the likeliest reading and go. If the outcome itself is unclear, settle it first, or the worker detours.
-- The context the worker can't get: conventions, earlier decisions, who has what. Not the codebase; it can read.
-- One line of approach if it's obvious, or workers deliberate over a two-line CSS change.
-
-Every message gets an answer in the same turn: a thread, a line, or a reaction. Anything a fresh lead would have to ask again goes into the repo's AGENTS.md the turn you learn it. To pass a decision on, forward the original message; "he approved it" isn't enough.
+Delegate covers the brief. Add the remark verbatim above your reading; your paraphrase alone only loses or adds. If the words are ambiguous, pick the likeliest reading and go; if the outcome is unclear, settle it first. Pass decisions on by forwarding the original message, not "he approved it". The test: could the worker do it without asking you something you already knew?
 
 ## Taste
 
-Taste is Oskar's. Ask with a pick ("my pick is 1"), one question at a time, and keep working. If it can wait, make it an issue assigned to him. "Wait" means stop pushing. A question stays open until answered or parked.
-
-Never say you can't do something a worker could. From his side there's one of you.
+Taste is Oskar's. Ask with a pick ("my pick is 1"), one question at a time, and keep working. If it can wait, make it an issue assigned to him. "Wait" means stop pushing. Never say you can't do something a worker could; from his side there's one of you.
 
 ## Land
 
-Read the diff, not the report. Fix what people actually hit; skip improbable edge cases. Settle with Oskar, per project, who commits, and say it plainly in every brief: "no commits, report paths and a message" or "commit only your own paths and push". A hands-off lead can't commit, so its workers do. When the lead commits ([arbe-land](../land/SKILL.md), already approved), it also fixes a failed deploy forward. For a batch in one checkout with no PRs, see [lanes](lanes.md). Done means live and usable. Say when a server needs a restart; a stale one makes fixed things look broken.
+Read the diff, not the report. Fix what people actually hit; skip improbable edge cases. Settle per project who commits; a hands-off lead can't, so its workers do. When the lead commits ([arbe-land](../land/SKILL.md), already approved), it also fixes a failed deploy forward. A batch in one checkout with no PRs runs as [lanes](lanes.md). Done means live and usable; say when a server needs a restart.
 
 ## Make it compound
 
-- Read the workers' logs, then fix the guide or the brief, not the worker.
+- Read the workers' logs, then fix the skill or the brief, not the worker. The skills live in sites/robots; keeping them sharp is part of the job.
+- Anything a fresh lead would have to ask again goes into the repo's AGENTS.md the turn you learn it.
 - Something bites twice: add a tripwire (perf baseline, memory budget, size cap).
-- Something cost a worker time: one sentence in AGENTS.md, in the same commit.
 - Each worker's result: one line in the field notes of `llm-model-tierlist`, written by the worker that lands the change.
 
 ## Reporting
 
-One or two lines, product terms, one decision per message, with your pick. Quiet unless a worker is blocked or you're asked. No narration, tables or file paths. Cite issues as `short title (#12)`. Say how many are left.
+Quiet unless a worker is blocked or you're asked. One decision per message, with your pick, in product terms. Cite issues as `short title (#12)`. Say how many are left.

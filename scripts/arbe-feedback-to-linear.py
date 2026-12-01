@@ -51,7 +51,7 @@ WORKSPACE_SETTINGS = {
 
 BB = os.environ.get("BB_CLI") or "bb"
 BB_PROJECT = "proj_eum2dh3nwu"  # arbe
-MODEL = "claude-haiku-4-5-20251001"
+MODEL = "claude-haiku-5-5"
 OVERLAP = timedelta(minutes=5)
 THREAD_TIMEOUT = 12 * 60  # the automation itself times out at 15m
 
