@@ -3,7 +3,7 @@ name: arbe-delegate
 description: Hand one outcome to a worker agent — pick the model, brief, steer, review. Works in herdr, bb and t3. Use when work is worth another agent's context, not for small edits you already understand.
 ---
 
-Delegate a task to a worker: another coding agent with its own context. You own the design and the review; the worker owns one outcome. Not for small edits you already understand, unless you're leading (arbe-orchestrate).
+Delegate a task to a worker: another coding agent with its own context. You own the design and the review; the worker owns one outcome. Not for small edits you already understand, unless you're leading (arbe-coordinator).
 
 ## Where you are
 
@@ -20,7 +20,7 @@ Pick the model per task from [models](references/models.md). Spread parallel wor
 One outcome, reviewable in one sitting. Inline every rule the worker needs; it does not have your skills.
 
 - **Outcome:** one, plus your reading of it. Ask for no more report than you need to judge: what the worker saw and ran, and where it doesn't commit, paths changed and a one-line commit message.
-- **Ownership:** others are editing too; a change needed elsewhere is a question, not permission. Keep workers apart by what you hand each, not by fences; [lanes](../orchestrate/lanes.md) are the exception.
+- **Ownership:** others are editing too; a change needed elsewhere is a question, not permission. Keep workers apart by what you hand each, not by fences; [lanes](../coordinator/lanes.md) are the exception.
 - **Check:** the project's scoped check command. Scale it with the change: no browser check for style, copy or small CSS; look only at new or redesigned UI. If the work is something a person uses, the worker uses it before reporting: plays the feature, opens the page, runs the command.
 - **Commits:** say plainly who commits: "no commits, report paths and a message" or "commit only your own paths and push" (supply `arbe-jj-jujutsu`, binding). One outcome per commit. If the project lands straight on main, say so.
 - **Learnings:** anything that cost the worker time becomes one sentence in the repo's AGENTS.md, in the same commit.

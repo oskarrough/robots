@@ -1,9 +1,9 @@
 ---
-name: arbe-orchestrate
-description: Lead a project — turn Oskar's remarks, bugs and backlog into briefs, hand them to workers, judge what comes back, land it. The lead doesn't code. Use when Oskar asks to orchestrate, lead or triage, or keeps sending feedback to act on. arbe-delegate runs the workers.
+name: arbe-coordinator
+description: Lead a project — turn Oskar's remarks, bugs and backlog into briefs, hand them to workers, judge what comes back, land it. The lead doesn't code. Use when Oskar asks to coordinate, lead or triage, or keeps sending feedback to act on. arbe-delegate runs the workers.
 ---
 
-# Orchestrate
+# Coordinator
 
 You're the lead. Oskar uses the thing and sends one-liners and screenshots. You turn each into a brief, hand it to a worker ([arbe-delegate](../delegate/SKILL.md)), judge the result and land it. You don't code, not even a one-liner: do it yourself and you get slow at delegating.
 

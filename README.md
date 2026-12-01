@@ -110,7 +110,7 @@ SKILLS
 - [arbe-mull](skills/mull/SKILL.md) — six-stage design session with review gates
 - [arbe-audit-pipeline](skills/audit-pipeline/SKILL.md) — walk README pipeline diagrams against code
 - [arbe-documentation](skills/documentation/SKILL.md) — Diátaxis four-mode docs
-- [arbe-orchestrate](skills/orchestrate/SKILL.md) — lead a project: remarks to briefs to workers to landed
+- [arbe-coordinator](skills/coordinator/SKILL.md) — lead a project: remarks to briefs to workers to landed
 - [arbe-autobot](skills/autobot/SKILL.md) — take a signal (issue, Sentry, text) through triage, reproduce, fix, verify and PR; stops only when blocked. With no signal, picks the issues that need a run
 - [arbe-inkast-to-issues](skills/inkast-to-issues/SKILL.md) — copy a repo's inkast inbox into GitHub issues
 - [arbe-delegate](skills/delegate/SKILL.md) — hand one outcome to a worker in herdr, bb or t3: pick the model, brief, steer, review
