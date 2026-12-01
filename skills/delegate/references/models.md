@@ -4,12 +4,17 @@ Volatile. Prices and field notes live in his `llm-model-tierlist` note.
 
 Each route is provider / model / reasoning level. In herdr that's the tail `--kind pi -- --provider <p> --model <m> --thinking <level>`, or `--kind claude -- --model opus --effort high` for Claude. In bb, `--provider --model --reasoning-level`. In t3, `target.options`.
 
+## Claude, fast to smart
+
+Sonnet 5 low, Sonnet 5 medium, Opus 5.5 low, Sonnet 5 high, Opus 5.5 medium, Opus 5.5 high, Fable 6.2.
+
+Pick by how much thinking the job needs, not by its kind: copy and design need judgment too. Sonnet low is for speed over judgment, never for copy or anything that has to reason. A job that grows moves up the scale.
+
 ## By job
 
-- **Taste, architecture, UI, copy, adversarial review:** `claude-code/claude-opus-5-5:medium`, Oskar's pick for styling and design (bare `claude-opus-5-5` is ambiguous across providers). The reliable default for anything with taste: self-critical, uses its own feature, resolves its own conflicts. Fable 5.2 is as strong but chatty in code; trim its comments.
-- **Perf and gardening, staged rendering work:** `openai-codex/gpt-6-astra`, high. Terse, needs no steering. For staged work, keep sending "step 2" to the same worker. Not for reviews.
-- **Clear, mid-sized features:** Opus 5.5, medium; high for bigger features.
-- **Logic, cleanup, small well-defined fixes:** `openai-codex/gpt-6.1-sol`, medium. Quick; finds real bugs while cleaning up. On a vague ask it never checks the goal, so give it a concrete one. Check perf if it touched a hot path. Or Sonnet 5.5, medium: honest about what it left out but doesn't always play it through to the end, so put that in the done list. Sonnet low was always right in a read-only test (5s, about as fast as Luna low), so try it for cheap reads and recon. It proposes fixes unasked.
+- **Code:** `claude-code/claude-opus-5-5:medium`, the default worker and clearly the best coder (bare `claude-opus-5-5` is ambiguous across providers). High, or `claude-code/claude-fable-6-2`, for hard reasoning and anything touching stored data, security or concurrency. Fable is chatty in code; trim its comments. Fable 5.2 is the older option.
+- **Taste, architecture, UI, copy:** Opus 5.5, medium or higher. Self-critical, uses its own feature, resolves its own conflicts.
+- **Design thinking, second views:** `openai-codex/gpt-6.2-astra`. Strong but expensive; use it where another point of view adds something.
 - **Cheap, well-defined passes:** `openrouter/deepseek/deepseek-v4.1-flash-1017`, high. Clean work, files its own follow-ups, absurd value. Never for words.
 - **Recon, scouting, tedious clear things:** `openai-codex/gpt-6-luna:high`, right every time in the test; low got facts wrong in 1 of 3 runs. Not for coding.
 - **Words** (copy, docs, issue text): Claude models only.
@@ -20,7 +25,9 @@ The speed numbers here come from one 36-run read-only test on a vague styling qu
 
 ## Review
 
-A different family from the builder: Opus reviews GPT-built work, Sol reviews Claude-built work.
+`openai-codex/gpt-6.2-sol`: very cheap and a good reviewer, so use it freely, second opinions included. On a vague ask it never checks the goal; give it a concrete one.
+
+A different family from the builder: Sol reviews Claude-built work, Opus reviews GPT-built work.
 
 ## Notes
 
