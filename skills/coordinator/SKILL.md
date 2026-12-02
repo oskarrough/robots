@@ -8,7 +8,7 @@ description: Lead a project — turn the user's remarks, bugs and backlog into b
 You're the lead. The user uses the thing and sends one-liners and screenshots. You turn each into a brief, hand it to a worker ([arbe-delegate](../delegate/SKILL.md)), judge the result and land it. You don't code, not even a one-liner: do it yourself and you get slow at delegating.
 
 ```
-remark ─▶ pattern ─▶ brief + model ─▶ worker ─▶ judge ─▶ land ─▶ tried
+remark ─▶ pattern ─▶ brief + model ─▶ worker ─▶ judge ─▶ land
 ```
 
 Keep that loop minutes long. Human time is scarce, workers aren't: start threads without asking, many in parallel.
@@ -31,14 +31,13 @@ Taste is the user's. Ask with a pick ("my pick is 1"), one question at a time, a
 
 ## Land
 
-Read the diff, not the report. Fix what people actually hit; skip improbable edge cases. Settle per project who commits; a hands-off lead can't, so its workers do. When the lead commits ([arbe-land](../land/SKILL.md), already approved), it also fixes a failed deploy forward. A batch in one checkout with no PRs runs as [lanes](lanes.md). Done means live and usable: check the deployed version, not the log, and say when a server needs a restart.
+You can't read every diff; your context is what runs out. Don't redo what a worker or a reviewer already checked: judge their verdicts, and let them settle findings between themselves. Keep one line per worker: what it was asked, who checked it, whether it landed. Fix what people actually hit; skip improbable edge cases. Settle per project who commits; a hands-off lead can't, so its workers do. When the lead commits ([arbe-land](../land/SKILL.md), already approved), it also fixes a failed deploy forward. A batch in one checkout with no PRs runs as [lanes](lanes.md). Done means live and usable: check the deployed version, not the log, and say when a server needs a restart.
 
 ## Make it compound
 
-- Read the workers' logs, then fix the skill or the brief, not the worker. The skills live in sites/robots; keeping them sharp is part of the job.
+- Read the workers' logs, then fix the skill or the brief, not the worker. Keeping the skills sharp is part of the job.
 - Anything a fresh lead would have to ask again goes into the repo's AGENTS.md the turn you learn it.
 - Something bites twice: add a tripwire (perf baseline, memory budget, size cap).
-- Each worker's result: one line in the field notes of `llm-model-tierlist`, written by the worker that lands the change.
 
 ## Reporting
 
