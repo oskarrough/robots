@@ -31,7 +31,7 @@ Taste is Oskar's. Ask with a pick ("my pick is 1"), one question at a time, and 
 
 ## Land
 
-Read the diff, not the report. Fix what people actually hit; skip improbable edge cases. Settle per project who commits; a hands-off lead can't, so its workers do. When the lead commits ([arbe-land](../land/SKILL.md), already approved), it also fixes a failed deploy forward. A batch in one checkout with no PRs runs as [lanes](lanes.md). Done means live and usable; say when a server needs a restart.
+Read the diff, not the report. Fix what people actually hit; skip improbable edge cases. Settle per project who commits; a hands-off lead can't, so its workers do. When the lead commits ([arbe-land](../land/SKILL.md), already approved), it also fixes a failed deploy forward. A batch in one checkout with no PRs runs as [lanes](lanes.md). Done means live and usable: check the deployed version, not the log, and say when a server needs a restart.
 
 ## Make it compound
 

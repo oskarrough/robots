@@ -1,21 +1,21 @@
 # Delegate in herdr
 
-A worker is a pane. `herdr-delegate` spawns, briefs, waits for a confirmed settle and prints one JSON envelope.
+A worker is a pane. `herdr-delegate` spawns, briefs, waits for the worker to settle and prints one JSON envelope.
 
-    herdr-delegate count-files 'Count the files in /home/osk/sites/robots, excluding .jj, .git and node_modules. One shell command. Do not edit anything, no commits. Report the number and the command you ran.' \
+    herdr-delegate count-files 'Count the files in this repo, excluding .jj and node_modules. No edits, no commits. Report the number and the command you ran.' \
       --kind pi --timeout 30000 --new-tab workers \
-      -- --provider openai-codex --model gpt-6-luna
+      -- --provider openai-codex --model gpt-6-luna --thinking high
 
-The `--kind … -- …` tail comes from [models](models.md). Pass a short `--timeout` always; without one a hung worker hangs your shell. Give the first worker `--new-tab workers` and later ones the returned tab ID with `--tab`, four per tab. The tab closes with its last pane; then `--new-tab` again. For raw pane and agent commands, `herdr --skill`.
+The route goes in the tail: `--kind pi -- --provider <p> --model <m> --thinking <level>`, or `--kind claude -- --model opus --effort high` for Claude. The name is the worker's address: unique, `[a-z][a-z0-9_-]{0,31}`; `herdr agent list` shows who's taken and who's still running. The first worker gets `--new-tab workers`, later ones `--tab <id>` with the tab ID it returned.
 
-The name is the worker's address: unique, at most three plain words, `[a-z][a-z0-9_-]{0,31}`. Check `herdr agent list` first; it also shows who's still running.
+    herdr-delegate prompt NAME 'TEXT' --timeout <ms>     # answer, steer, or "step 2"
+    herdr-delegate wait NAME --timeout 35000             # when you need the result now
+    herdr pane close <pane_id>                           # when done; never the pane it reports to, that's yours
 
-Every fresh worker is told to send `[worker <name>] BLOCKED: <question>` or `[worker <name>] DONE: <report>` to your pane, so the result arrives as a prompt. Follow up by name:
+The worker sends `[worker <name>] DONE: <report>` or `BLOCKED: <question>` to your pane, so the result arrives as a prompt.
 
-    herdr-delegate prompt NAME 'TEXT' --timeout <ms>
+- Always pass `--timeout`. Hitting it is fine: follow with `wait`, never re-prompt.
+- Trust `classification` and `last_message` over the screen. `never_ran` means the prompt didn't land: read `terminal_text` and resend once, or replace a worker that's gone.
+- A worker at a permission dialog: ask Oskar before answering it.
 
-A slow worker makes the spawn return `error.code: "timeout"`; that is fine, don't resend. If you need the result now, `herdr-delegate wait NAME --timeout 35000` in the background. Both print `classification` (`report`, `blocked`, `error`, `empty`, `never_ran`), `last_message` and `terminal_text`.
-
-When done, `herdr pane close <pane_id>` with the id the spawn returned. Never close the pane it reports to; that is yours.
-
-Things that go wrong: [herdr troubleshooting](herdr-troubleshooting.md).
+The envelope and its failure stages are in the robots README; raw pane commands in `herdr --skill`.

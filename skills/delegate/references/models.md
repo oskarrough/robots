@@ -2,7 +2,7 @@
 
 Volatile. Prices and field notes live in his `llm-model-tierlist` note.
 
-Each route is provider / model / reasoning level. In herdr that's the tail `--kind pi -- --provider <p> --model <m> --thinking <level>`, or `--kind claude -- --model opus --effort high` for Claude. In bb, `--provider --model --reasoning-level`. In t3, `target.options`.
+Each route is provider / model / reasoning level, written `provider/model:level`. How to pass it is on your harness's page, or in the harness's own model picker.
 
 ## Claude, fast to smart
 
@@ -21,8 +21,6 @@ Pick by how much thinking the job needs, not by its kind: copy and design need j
 
 `gpt-6.1-terra` is fast but stops halfway and skips the perf check; only with an explicit done list. Never use Grok models.
 
-The speed numbers here come from one 36-run read-only test on a vague styling question.
-
 ## Review
 
 `openai-codex/gpt-6.2-sol`: very cheap and a good reviewer, so use it freely, second opinions included. On a vague ask it never checks the goal; give it a concrete one.
@@ -33,5 +31,3 @@ A different family from the builder: Sol reviews Claude-built work, Opus reviews
 
 - `openai-codex` and Claude bill subscriptions; `openrouter` bills per token. Claude's `opus` alias picks the latest Opus.
 - A fast "done" seconds after a big brief on `openai-codex` means the sub quota is out: respawn elsewhere and tell Oskar.
-- Switching a model mid-session is unreliable; spawn a new worker.
-- Compact workers past ~400k.

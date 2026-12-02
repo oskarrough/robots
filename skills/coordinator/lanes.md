@@ -1,6 +1,6 @@
 # Lanes
 
-Running an approved batch yourself, inside bb, when Oskar wants it to land straight on the base branch with no PRs ("in parallel, in this checkout"). Several fix threads share the main checkout; you verify and commit. Per issue, lanes follow arbe-autobot's step files (triage, fix, the report); the worktree, verify-thread and pr parts are replaced by what's below.
+Running an approved batch yourself when Oskar wants it to land straight on the base branch with no PRs ("in parallel, in this checkout"). Several fix threads share the main checkout; you verify and commit. Per issue, lanes follow arbe-autobot's step files (triage, fix, the report); the worktree, verify-thread and pr parts are replaced by what's below.
 
 ```
 signals ─▶ triage all ─▶ group into lanes by file ─▶ one fix thread per lane
@@ -16,8 +16,8 @@ Write one rules file all lanes read, and one brief per lane: its issues in order
 - State the invariant the change must keep ("same tiles, byte for byte") and let the lane pick the method.
 - After each issue: write the `## Fix` section, `Next: verify`, end the turn, and wait for "go on". Starting the next issue early would leak into its commit.
 
-Spawn the lanes in the current environment (`--environment $BB_ENVIRONMENT_ID`), not worktrees. Wait for whichever goes idle first.
+Spawn the lanes in the current checkout, not worktrees (in bb, `--environment $BB_ENVIRONMENT_ID`). Wait for whichever goes idle first.
 
-Verify each issue yourself: read the diff, check the maths and the edge cases, run the full suite and checks once, look at the lane's screenshot. Findings go back to the lane. When it holds, land only that lane's files: `jj commit <paths> -m "<player-facing message>\n\nCloses #<n>"`, `jj bookmark set <base> -r @-`, push. Post the closing comment with the commit instead of a PR link, append `## Verify` and `Next: done` to the report, then tell the lane to go on. A lane that's finished gets archived.
+Verify each issue yourself: read the diff, check the maths and the edge cases, run the full suite and checks once, look at the lane's screenshot. Findings go back to the lane. When it holds, land only that lane's files: `jj commit <paths> -m "<player-facing message>\n\nCloses #<n>"`, `jj bookmark set <base> -r @-`, push. Post the closing comment with the commit instead of a PR link, append `## Verify` and `Next: done` to the report, then tell the lane to go on. A lane that's finished gets closed.
 
 Issues whose title promises more than one step get `Part of #<n>` and stay open.
