@@ -15,7 +15,7 @@ All this needs from your harness is a way to start another agent on a chosen mod
 
 Anywhere else, use what the harness gives you: its subagent or task tool, or its CLI. The rest of this file holds either way.
 
-Use the model Oskar named; otherwise pick per task from [models](references/models.md). If the harness can't reach that model, take the nearest it has and say which; don't quietly swap. Spread parallel workers across providers so one rate limit doesn't stall everything.
+Use the model the user named; otherwise pick per task from [models](references/models.md). If the harness can't reach that model, take the nearest it has and say which; don't quietly swap. Spread parallel workers across providers so one rate limit doesn't stall everything.
 
 ## Brief
 

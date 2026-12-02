@@ -16,6 +16,6 @@ The worker sends `[worker <name>] DONE: <report>` or `BLOCKED: <question>` to yo
 
 - Always pass `--timeout`. Hitting it is fine: follow with `wait`, never re-prompt.
 - Trust `classification` and `last_message` over the screen. `never_ran` means the prompt didn't land: read `terminal_text` and resend once, or replace a worker that's gone.
-- A worker at a permission dialog: ask Oskar before answering it.
+- A worker at a permission dialog: ask the user before answering it.
 
 The envelope and its failure stages are in the robots README; raw pane commands in `herdr --skill`.

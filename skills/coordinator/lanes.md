@@ -1,6 +1,6 @@
 # Lanes
 
-Running an approved batch yourself when Oskar wants it to land straight on the base branch with no PRs ("in parallel, in this checkout"). Several fix threads share the main checkout; you verify and commit. Per issue, lanes follow arbe-autobot's step files (triage, fix, the report); the worktree, verify-thread and pr parts are replaced by what's below.
+Running an approved batch yourself when the user wants it to land straight on the base branch with no PRs ("in parallel, in this checkout"). Several fix threads share the main checkout; you verify and commit. Per issue, lanes follow arbe-autobot's step files (triage, fix, the report); the worktree, verify-thread and pr parts are replaced by what's below.
 
 ```
 signals ─▶ triage all ─▶ group into lanes by file ─▶ one fix thread per lane

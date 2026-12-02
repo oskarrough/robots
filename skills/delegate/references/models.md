@@ -1,6 +1,6 @@
 # Delegate: models
 
-Volatile. Prices and field notes live in his `llm-model-tierlist` note.
+Volatile. Prices and field notes live in the `llm-model-tierlist` note.
 
 Each route is provider / model / reasoning level, written `provider/model:level`. How to pass it is on your harness's page, or in the harness's own model picker.
 
@@ -30,4 +30,4 @@ A different family from the builder: Sol reviews Claude-built work, Opus reviews
 ## Notes
 
 - `openai-codex` and Claude bill subscriptions; `openrouter` bills per token. Claude's `opus` alias picks the latest Opus.
-- A fast "done" seconds after a big brief on `openai-codex` means the sub quota is out: respawn elsewhere and tell Oskar.
+- A fast "done" seconds after a big brief on `openai-codex` means the sub quota is out: respawn elsewhere and tell the user.
