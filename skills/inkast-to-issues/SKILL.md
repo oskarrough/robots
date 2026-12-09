@@ -29,4 +29,6 @@ For each string, oldest first:
 
 Issue first, delete second: a crash loses nothing, and the marker keeps a rerun from filing twice. Clear spam (an ad, a sales link, keyboard mash) gets no issue: just delete it. When in doubt, file it. Otherwise don't judge or merge strings, and add no label beyond `inbox.label`; autobot's triage does that. If a call fails, stop there.
 
+Scheduled runs use `inkast-to-issues.sh <repo-dir>` next to this file instead: the same steps with no model, so no spam filter, and the title is the string's first line that isn't a URL. It prints nothing on an empty inbox.
+
 Final chat: a Markdown list, one `- <id> → <issue URL>` (or `- <id> → spam, deleted`) per string, or "inbox empty".
