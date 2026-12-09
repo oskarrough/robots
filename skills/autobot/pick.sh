@@ -63,11 +63,14 @@ slots=$(( max - $(grep -c . <<<"$running" || true) ))
 todo=$(grep -vxF -f <(printf '%s\n' $running) <<<"$candidates" || true)
 [ -n "$todo" ] && [ "$slots" -gt 0 ] || exit 0
 
-# First listed machine that's connected.
-machine=$(bb machine list --json | jq -r --arg want "$machines" '
-  [.[] | select(.status == "connected") | .name] as $up
-  | ($want | split(",")) | map(select(. as $m | $up | index($m))) | first // ""')
-[ -n "$machine" ] || { echo "none of $machines is connected" >&2; exit 1; }
+# The project's main checkout on the first listed machine that's connected. Without an
+# explicit environment, bb would start each worker in a fresh worktree.
+env=$(jq -nr --arg want "$machines" \
+	--argjson hosts "$(bb machine list --json)" \
+	--argjson envs "$(bb environment list --project "$project" --status ready --json)" '
+  ($want | split(",")) | map(. as $m | $hosts[] | select(.name == $m and .status == "connected") | .id)
+  | map(. as $h | $envs[] | select(.hostId == $h and (.isWorktree | not)) | .id) | first // ""')
+[ -n "$env" ] || { echo "no connected machine in [$machines] has a main checkout of $repo" >&2; exit 1; }
 
 model_args=()
 if [ -n "$orchestrator" ]; then
@@ -89,7 +92,7 @@ for n in $todo; do
 		run bb thread archive "$old" >/dev/null
 	done
 
-	id=$(run bb thread spawn --project "$project" --machine "$machine" --title "autobot #$n" \
+	id=$(run bb thread spawn --project "$project" --environment "$env" --title "autobot #$n" \
 		"${model_args[@]}" "${parent_args[@]}" \
 		--prompt "/arbe-autobot https://github.com/$repo/issues/$n" --json | jq -r '.thread.id // .id')
 	started+=("- #$n → $id")
